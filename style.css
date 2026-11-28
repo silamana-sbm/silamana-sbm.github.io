@@ -662,3 +662,6 @@ footer .social-icons .social-link:nth-child(2){background:radial-gradient(circle
 footer .social-icons .social-link:nth-child(3){background:#0A66C2}
 footer .social-icons .social-link:nth-child(4){background:#25D366}
 footer .social-icons .social-link:hover,footer .social-icons .social-link:focus-visible{color:#fff;filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
+.rdv-box{background:#F4F6FA;border:1px solid rgba(10,22,40,.08);border-radius:14px;padding:22px;text-align:center;margin:0 0 28px}
+.rdv-box p{margin:0 0 14px;color:#1F2D44;font-size:15px;line-height:1.5}
