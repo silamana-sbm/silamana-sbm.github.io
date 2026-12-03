@@ -7,7 +7,7 @@
   var q = (location.search.match(/[?&]lang=(fr|en)/) || [])[1];
   var lang = 'fr';
   if (translatable) {
-    lang = q || get(KEY) || (/^en/i.test(navigator.language || '') ? 'en' : 'fr');
+    lang = q || get(KEY) || 'fr';
     if (q) put(KEY, q);
   }
   document.documentElement.lang = lang;
@@ -61,7 +61,7 @@
   function ensureDict(cb) {
     if (window.I18N_EN) return cb();
     var sc = document.createElement('script');
-    sc.src = '/i18n-en.js?v=20261127'; sc.onload = cb; document.head.appendChild(sc);
+    sc.src = '/i18n-en.js?v=20261203'; sc.onload = cb; document.head.appendChild(sc);
   }
   function setLang(l) {
     document.documentElement.lang = l; put(KEY, l);
