@@ -311,7 +311,7 @@ async function handleForm(e) {
   steps[0].classList.add('active');
 })();
 
-/* Diaporama de l'accueil : défilement auto, pause au survol / toucher, flèches, points, balayage */
+/* Diaporama de l'accueil : défilement automatique DÉSACTIVÉ (lecture tranquille). Navigation manuelle : flèches, points, balayage */
 (function () {
   var box = document.getElementById('heroSlides');
   if (!box) return;
@@ -338,7 +338,8 @@ async function handleForm(e) {
     dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function start() { if (reduce || paused || timer || document.hidden) return; timer = setInterval(function () { go(cur + 1); }, 7000); }
+  var AUTOPLAY = false; /* mettre true pour réactiver le défilement automatique */
+  function start() { if (!AUTOPLAY || reduce || paused || timer || document.hidden) return; timer = setInterval(function () { go(cur + 1); }, 7000); }
   function restart() { stop(); start(); }
   document.querySelectorAll('.slider-btn').forEach(function (b) {
     b.addEventListener('click', function () { go(cur + (+b.getAttribute('data-dir'))); restart(); });
